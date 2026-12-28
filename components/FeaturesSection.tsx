@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
 import {
   MapPin,
@@ -315,15 +315,6 @@ export default function FeaturesSection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const stepRefs = useRef<(HTMLDivElement | null)[]>([]);
   const timelineRef = useRef<HTMLDivElement | null>(null);
-  const { scrollYProgress } = useScroll({
-    target: timelineRef,
-    offset: ["start center", "end center"],
-  });
-  const scaleY = useSpring(scrollYProgress, {
-    stiffness: 180,
-    damping: 26,
-    restDelta: 0.001,
-  });
 
   useEffect(() => {
     const observers: IntersectionObserver[] = [];
@@ -443,7 +434,11 @@ export default function FeaturesSection() {
             className="relative border-l-2 border-slate-200 pl-7 sm:pl-10"
           >
             <motion.div
-              style={{ scaleY }}
+              animate={{
+                scaleY:
+                  features.length > 1 ? activeIndex / (features.length - 1) : 1,
+              }}
+              transition={{ duration: 0.35, ease: "easeOut" }}
               className="pointer-events-none absolute -left-[2px] top-0 bottom-0 w-[2px] origin-top bg-[#7DDA58]"
             />
             <div className="space-y-14 py-2 sm:space-y-20">

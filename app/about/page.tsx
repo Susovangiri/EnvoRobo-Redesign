@@ -132,7 +132,9 @@ function TimelineSection() {
                     isActive
                       ? milestone.year === "2024"
                         ? "border-[#00CBE7] bg-white shadow-lg shadow-[#00CBE7]/15 ring-2 ring-[#00CBE7]/20"
-                        : "border-[#7DDA58] bg-white shadow-lg shadow-[#7DDA58]/15 ring-2 ring-[#7DDA58]/20"
+                        : milestone.year === "2025 to Present"
+                          ? "border-[#10b981] bg-white shadow-lg shadow-[#10b981]/15 ring-2 ring-[#10b981]/20"
+                          : "border-[#7DDA58] bg-white shadow-lg shadow-[#7DDA58]/15 ring-2 ring-[#7DDA58]/20"
                       : "border-slate-200/80 bg-white/80 shadow-sm"
                   }`}
                 >
@@ -141,7 +143,9 @@ function TimelineSection() {
                       isActive
                         ? milestone.year === "2024"
                           ? "bg-[#00CBE7] text-white"
-                          : "bg-[#7DDA58] text-white"
+                          : milestone.year === "2025 to Present"
+                            ? "bg-[#10b981] text-white"
+                            : "bg-[#7DDA58] text-white"
                         : "bg-[#EAF7F1] text-[#7DDA58]"
                     }`}
                   >

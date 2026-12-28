@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Lenis from "lenis";
-import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 
 import {
   Box,
@@ -170,15 +170,6 @@ export default function FeaturesDetailPage(_props: FeatureDetailProps) {
   const stepRefs = useRef<(HTMLElement | null)[]>([]);
   const stickyBoxRef = useRef<HTMLDivElement | null>(null);
   const timelineRef = useRef<HTMLDivElement | null>(null);
-  const { scrollYProgress } = useScroll({
-    target: timelineRef,
-    offset: ["start center", "end center"],
-  });
-  const scaleY = useSpring(scrollYProgress, {
-    stiffness: 180,
-    damping: 26,
-    restDelta: 0.001,
-  });
 
   useEffect(() => {
     const observers: IntersectionObserver[] = [];
@@ -448,7 +439,13 @@ export default function FeaturesDetailPage(_props: FeatureDetailProps) {
                 className="relative border-l-2 border-slate-200 pl-7 sm:pl-10"
               >
                 <motion.div
-                  style={{ scaleY }}
+                  animate={{
+                    scaleY:
+                      featuresDetail.length > 1
+                        ? activeIndex / (featuresDetail.length - 1)
+                        : 1,
+                  }}
+                  transition={{ duration: 0.35, ease: "easeOut" }}
                   className="pointer-events-none absolute -left-[2px] top-0 bottom-0 w-[2px] origin-top bg-[#7DDA58]"
                 />
                 <div className="space-y-20 py-12 sm:space-y-28 sm:py-20">
