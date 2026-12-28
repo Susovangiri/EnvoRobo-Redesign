@@ -155,31 +155,31 @@ export default function SupportModal({
                     type="text"
                     placeholder="Name"
                     required
-                    className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl placeholder-gray-400 text-white focus:border-yellow-400 focus:outline-none transition"
+                    className="w-full rounded-xl border border-slate-200 bg-[#F8FBFA] px-4 py-3 text-sm font-medium text-[#172B3A] placeholder-slate-400 transition focus:border-[#00CBE7] focus:bg-white focus:outline-none"
                   />
                   <input
                     type="email"
                     placeholder="Email"
                     required
-                    className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl placeholder-gray-400 text-white focus:border-yellow-400 focus:outline-none transition"
+                    className="w-full rounded-xl border border-slate-200 bg-[#F8FBFA] px-4 py-3 text-sm font-medium text-[#172B3A] placeholder-slate-400 transition focus:border-[#00CBE7] focus:bg-white focus:outline-none"
                   />
                   <textarea
                     placeholder="Message"
                     required
                     rows={4}
-                    className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl placeholder-gray-400 text-white focus:border-yellow-400 focus:outline-none transition resize-none"
+                    className="w-full resize-none rounded-xl border border-slate-200 bg-[#F8FBFA] px-4 py-3 text-sm font-medium text-[#172B3A] placeholder-slate-400 transition focus:border-[#00CBE7] focus:bg-white focus:outline-none"
                   />
                   <div className="flex gap-3 pt-2">
                     <button
                       type="button"
                       onClick={() => setActiveView("options")}
-                      className="flex-1 py-3 bg-white/10 text-white font-semibold rounded-xl hover:bg-white/20 transition border border-white/20"
+                      className="flex-1 cursor-pointer rounded-xl border border-slate-200 bg-slate-100 py-3 font-bold text-[#172B3A] transition hover:bg-slate-200"
                     >
                       Back
                     </button>
                     <button
                       type="submit"
-                      className="flex-1 py-3 bg-yellow-400 text-black font-semibold rounded-xl hover:bg-yellow-500 transition"
+                      className="flex-1 cursor-pointer rounded-xl bg-[#7DDA58] py-3 font-bold text-[#052e16] shadow-sm shadow-[#7DDA58]/20 transition hover:bg-[#6bc947]"
                     >
                       Send Message
                     </button>

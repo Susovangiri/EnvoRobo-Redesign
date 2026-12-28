@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Lenis from "lenis";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 
 import {
   Box,
@@ -22,7 +22,7 @@ import {
 
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-  
+
 interface FeatureDetailProps {
   onBack?: () => void;
 }
@@ -170,13 +170,23 @@ export default function FeaturesDetailPage(_props: FeatureDetailProps) {
   const stepRefs = useRef<(HTMLElement | null)[]>([]);
   const stickyBoxRef = useRef<HTMLDivElement | null>(null);
   const timelineRef = useRef<HTMLDivElement | null>(null);
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ["start center", "end center"],
+  });
+  const scaleY = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 26,
+    restDelta: 0.001,
+  });
 
   useEffect(() => {
     const observers: IntersectionObserver[] = [];
 
     const handleMobileScroll = () => {
       if (window.innerWidth >= 1024) return;
-      const boxBottom = stickyBoxRef.current?.getBoundingClientRect().bottom ?? 360;
+      const boxBottom =
+        stickyBoxRef.current?.getBoundingClientRect().bottom ?? 360;
       const triggerY = boxBottom + 40;
       let currentIdx = 0;
       stepRefs.current.forEach((el, idx) => {
@@ -197,7 +207,7 @@ export default function FeaturesDetailPage(_props: FeatureDetailProps) {
             setActiveIndex(idx);
           }
         },
-        { rootMargin: "-35% 0px -45% 0px", threshold: 0.1 }
+        { rootMargin: "-35% 0px -45% 0px", threshold: 0.1 },
       );
       observer.observe(el);
       observers.push(observer);
@@ -265,11 +275,15 @@ export default function FeaturesDetailPage(_props: FeatureDetailProps) {
             -mt-[var(--header-height,76px)]
             flex
             min-h-[560px]
-            items-center
+            items-start
             overflow-hidden
             bg-[#FCFCF7]
-            sm:min-h-[700px]
+            pt-4
+            sm:min-h-[620px]
+            sm:pt-6
             lg:min-h-[780px]
+            lg:items-center
+            lg:pt-0
           "
         >
           {/* HERO BACKGROUND IMAGE */}
@@ -427,7 +441,9 @@ export default function FeaturesDetailPage(_props: FeatureDetailProps) {
 
                   {/* STEP COUNTER BADGE */}
                   <div className="pointer-events-none absolute bottom-4 left-4 z-10 inline-flex items-center gap-1 rounded-full border border-white/25 bg-black/60 px-3.5 py-1.5 text-xs font-bold tracking-wider text-white backdrop-blur-md">
-                    <span className="text-sm text-emerald-300">{stepNumber}</span>
+                    <span className="text-sm text-emerald-300">
+                      {stepNumber}
+                    </span>
                     <span className="text-white/60">/ {totalSteps}</span>
                   </div>
                 </div>
@@ -439,13 +455,7 @@ export default function FeaturesDetailPage(_props: FeatureDetailProps) {
                 className="relative border-l-2 border-slate-200 pl-7 sm:pl-10"
               >
                 <motion.div
-                  animate={{
-                    scaleY:
-                      featuresDetail.length > 1
-                        ? activeIndex / (featuresDetail.length - 1)
-                        : 1,
-                  }}
-                  transition={{ duration: 0.35, ease: "easeOut" }}
+                  style={{ scaleY }}
                   className="pointer-events-none absolute -left-[2px] top-0 bottom-0 w-[2px] origin-top bg-[#7DDA58]"
                 />
                 <div className="space-y-20 py-12 sm:space-y-28 sm:py-20">
@@ -462,7 +472,9 @@ export default function FeaturesDetailPage(_props: FeatureDetailProps) {
                         }}
                         onClick={() => setActiveIndex(index)}
                         className={`relative scroll-mt-40 cursor-pointer transition-opacity duration-300 ${
-                          isActive ? "opacity-100" : "opacity-45 hover:opacity-80"
+                          isActive
+                            ? "opacity-100"
+                            : "opacity-45 hover:opacity-80"
                         }`}
                       >
                         {/* TIMELINE DOT */}

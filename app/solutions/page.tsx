@@ -514,7 +514,7 @@ function HeroSection({
   onSelectSolution: (index: number) => void;
 }) {
   return (
-    <section className="relative isolate overflow-hidden bg-white px-4 pb-12 pt-5 sm:px-6 sm:pb-14 sm:pt-6 lg:min-h-[calc(100svh-64px)] lg:px-8 lg:pb-10 lg:pt-[100px] xl:pt-[108px]">
+    <section className="relative isolate -mt-[56px] overflow-hidden bg-white px-4 pb-12 pt-3 sm:px-6 sm:pb-14 sm:pt-4 lg:mt-0 lg:min-h-[calc(100svh-64px)] lg:px-8 lg:pb-10 lg:pt-16 xl:pt-20">
       {/* Background Glow */}
       <div className="pointer-events-none absolute -left-40 top-0 h-96 w-96 rounded-full bg-[#7DDA58]/[0.07] blur-[120px]" />
 

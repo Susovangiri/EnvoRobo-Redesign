@@ -314,6 +314,7 @@ export default function Header() {
             width={180}
             height={44}
             priority
+            style={{ height: "auto" }}
             className="
               h-auto w-[177px] object-contain brightness-110 contrast-105
               transition-transform duration-300 ease-out
