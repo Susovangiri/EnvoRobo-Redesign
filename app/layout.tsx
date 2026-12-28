@@ -1,6 +1,5 @@
 
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 
@@ -9,8 +8,6 @@ import BackToTop from "@/components/BackToTop";
 import { CartProvider } from "@/context/CartContext";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { Agentation } from "agentation";
-
-const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: {
@@ -81,7 +78,7 @@ export default function RootLayout({
   return (
     <html lang="en" data-scroll-behavior="smooth">
       <body
-        className={`${inter.className} min-h-screen bg-white text-slate-900`}
+        className="font-sans min-h-screen bg-white text-slate-900"
       >
         <CartProvider>
           {/* Global Header - shared by every route */}
