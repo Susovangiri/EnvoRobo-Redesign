@@ -87,7 +87,14 @@ export default function Header() {
     const header = document.querySelector("header");
     const headerHeight = header?.getBoundingClientRect().height ?? 0;
 
-    const offset = id === "faq" ? 56 : -12;
+    const offset =
+      id === "faq"
+        ? window.innerWidth < 1024
+          ? -12
+          : 56
+        : id === "products" && window.innerWidth < 1024
+          ? 16
+          : -12;
     const targetPosition =
       element.getBoundingClientRect().top +
       window.scrollY -
