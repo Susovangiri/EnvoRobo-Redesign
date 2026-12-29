@@ -226,8 +226,8 @@ export default function ContactSection() {
                     />
                   </motion.div>
 
-                  <h3 className="text-sm font-bold tracking-wider text-[#172B3A] sm:text-xl">
-                    Envo<span className="text-[#7DDA58]">Robo</span>
+                  <h3 className="text-sm font-bold tracking-wider text-[#7DDA58] sm:text-xl">
+                    Envo<span className="text-[#00CBE7]">Robo</span>
                   </h3>
 
                   <p className="mt-1 text-[6px] font-medium tracking-[0.2em] text-slate-600 sm:text-[9px] sm:tracking-[0.25em]">

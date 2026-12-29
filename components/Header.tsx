@@ -313,6 +313,13 @@ export default function Header() {
 
         <Link
           href="/"
+          onClick={(e) => {
+            if (isHome) {
+              e.preventDefault();
+              window.scrollTo({ top: 0, behavior: "instant" });
+            }
+            setMobileOpen(false);
+          }}
           className="group flex w-fit shrink-0 flex-col items-center justify-center bg-white"
         >
           <Image
@@ -658,6 +665,13 @@ export default function Header() {
                       ) : (
                         <Link
                           href={item.href}
+                          onClick={(e) => {
+                            if (item.href === "/" && isHome) {
+                              e.preventDefault();
+                              window.scrollTo({ top: 0, behavior: "instant" });
+                            }
+                            setMobileOpen(false);
+                          }}
                           className={mobileNavClass(isActive(item))}
                         >
                           {item.name}
@@ -689,20 +703,33 @@ export default function Header() {
                       </button>
                     </SheetClose>
                   ) : (
-                    <SheetClose asChild>
-                      <button
-                        onClick={() => login("Rahul S.")}
-                        className="
-                        w-full rounded-xl bg-[#7DDA58]
-                        py-3 text-sm font-bold text-white
-                        transition-colors duration-300
-                        hover:bg-[#066D51]
-                        active:bg-[#055B44]
-                      "
-                      >
-                        Sign In
-                      </button>
-                    </SheetClose>
+                    <div className="space-y-3">
+                      <SheetClose asChild>
+                        <button
+                          onClick={() => login("Rahul S.")}
+                          className="
+                          w-full rounded-xl bg-[#7DDA58]
+                          py-3 text-sm font-bold text-white
+                          transition-colors duration-300
+                          hover:bg-[#066D51]
+                          active:bg-[#055B44]
+                        "
+                        >
+                          Sign In
+                        </button>
+                      </SheetClose>
+
+                      <p className="text-center text-xs text-slate-500">
+                        New customer?{" "}
+                        <Link
+                          href="/register"
+                          onClick={() => setMobileOpen(false)}
+                          className="font-semibold text-[#7DDA58] hover:underline"
+                        >
+                          Register
+                        </Link>
+                      </p>
+                    </div>
                   )}
                 </div>
 
