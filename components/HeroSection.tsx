@@ -77,8 +77,9 @@ const HeroSection = () => {
 
     const headerHeight = header ? header.getBoundingClientRect().height : 0;
 
+    const offset = id === "features" ? 12 : -12;
     const targetPosition =
-      element.getBoundingClientRect().top + window.scrollY - headerHeight - 12;
+      element.getBoundingClientRect().top + window.scrollY - headerHeight + offset;
 
     window.scrollTo({
       top: Math.max(0, targetPosition),
