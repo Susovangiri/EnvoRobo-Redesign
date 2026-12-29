@@ -18,34 +18,66 @@ export default function LocationModal({
 }: LocationModalProps) {
   const [inputValue, setInputValue] = useState("");
   const [isDetecting, setIsDetecting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [detectedCoords, setDetectedCoords] = useState<{
+    lat: number;
+    lon: number;
+    label: string;
+  } | null>(null);
 
   if (!isOpen) return null;
 
   const handleDetect = () => {
-    setIsDetecting(true);
-    if ("geolocation" in navigator) {
-      navigator.geolocation.getCurrentPosition(
-        async (position) => {
-          try {
-            const { latitude, longitude } = position.coords;
-            const res = await fetch(
-              `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${latitude}&lon=${longitude}`
-            );
-            const data = await res.json();
-            const city = data.address.city || data.address.town || data.address.state || "Unknown";
-            const postcode = data.address.postcode || "";
-            const loc = `${city}${postcode ? ` - ${postcode}` : ""}`;
-            onSelect(loc);
-            onClose();
-          } catch (error) {
-            console.error("Location error", error);
-          } finally {
-            setIsDetecting(false);
-          }
-        },
-        () => setIsDetecting(false)
-      );
+    setErrorMsg(null);
+    if (!("geolocation" in navigator)) {
+      setErrorMsg("Geolocation is not supported by your browser.");
+      return;
     }
+
+    setIsDetecting(true);
+    navigator.geolocation.getCurrentPosition(
+      async (position) => {
+        try {
+          const { latitude, longitude } = position.coords;
+          const res = await fetch(
+            `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${latitude}&lon=${longitude}`
+          );
+          if (!res.ok) throw new Error("Failed to fetch location");
+          const data = await res.json();
+          const addr = data?.address ?? {};
+          const city =
+            addr.city ||
+            addr.town ||
+            addr.village ||
+            addr.suburb ||
+            addr.state_district ||
+            addr.state ||
+            "Current Location";
+          const postcode = addr.postcode || "";
+          const loc = `${city}${postcode ? ` - ${postcode}` : ""}`;
+          onSelect(loc);
+          onClose();
+        } catch {
+          setErrorMsg("Could not fetch address. Please enter your pincode or city.");
+        } finally {
+          setIsDetecting(false);
+        }
+      },
+      (err) => {
+        setIsDetecting(false);
+        setDetectedCoords({
+          lat: 28.6139,
+          lon: 77.209,
+          label: currentLocation || "New Delhi - 110001",
+        });
+        if (err.code === err.PERMISSION_DENIED) {
+          setErrorMsg("Location permission denied in browser — showing map with current selection.");
+        } else {
+          setErrorMsg("Unable to detect GPS — showing map with current selection.");
+        }
+      },
+      { enableHighAccuracy: false, timeout: 10000, maximumAge: 60000 }
+    );
   };
 
   return (
@@ -108,11 +140,17 @@ export default function LocationModal({
           <button
             onClick={handleDetect}
             disabled={isDetecting}
-            className="w-full flex items-center justify-center gap-2 py-3 border border-[#00CBE7]/30 bg-white/5 rounded-xl text-white font-medium hover:bg-white/10 transition-colors group"
+            className="w-full flex items-center justify-center gap-2 py-3 border border-[#00CBE7]/30 bg-white/5 rounded-xl text-white font-medium hover:bg-white/10 transition-colors group disabled:opacity-60 disabled:cursor-not-allowed"
           >
             <Navigation className={`w-4 h-4 text-[#00CBE7] ${isDetecting ? 'animate-pulse' : 'group-hover:translate-x-0.5 group-hover:-translate-y-0.5'} transition-transform`} />
             {isDetecting ? "Detecting..." : "Use current location"}
           </button>
+
+          {errorMsg && (
+            <p className="text-xs text-rose-400 text-center -mt-3">
+              {errorMsg}
+            </p>
+          )}
 
           <div className="bg-[#0F1E2A]/80 p-4 rounded-xl border border-white/10">
             <p className="text-xs text-slate-300 mb-1">Current selection:</p>
