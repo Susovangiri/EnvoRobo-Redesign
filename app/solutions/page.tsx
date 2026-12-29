@@ -561,7 +561,18 @@ function HeroSection({
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3 lg:mt-8 lg:justify-start">
             <button
               type="button"
-              onClick={() => onSelectSolution(0)}
+              onClick={() => {
+                const el = document.getElementById("solutions");
+                if (!el) return;
+                const headerHeight =
+                  document.querySelector("header")?.getBoundingClientRect()
+                    .height ?? 76;
+                const top =
+                  el.getBoundingClientRect().top +
+                  window.scrollY -
+                  headerHeight;
+                window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+              }}
               className="group inline-flex items-center gap-3 rounded-xl bg-[#7DDA58] px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-[#7DDA58]/20 transition-all duration-300 hover:-translate-y-1 hover:bg-[#066e53] hover:shadow-xl"
             >
               Explore Solutions
@@ -847,7 +858,7 @@ function SolutionsGallery({
   return (
     <section
       id="solutions"
-      className="relative scroll-mt-20 overflow-hidden bg-[#F8FBFA] px-4 pt-12 pb-6 sm:px-6 sm:pt-16 sm:pb-8 md:px-10 lg:pt-20 lg:pb-10"
+      className="relative scroll-mt-20 overflow-hidden bg-[#F8FBFA] px-4 pt-4 pb-6 sm:px-6 sm:pt-6 sm:pb-8 md:px-10 lg:pt-8 lg:pb-10"
     >
       {/* Background Glow */}
       <div className="pointer-events-none absolute -left-40 top-20 h-96 w-96 rounded-full bg-[#7DDA58]/[0.06] blur-[120px]" />
@@ -865,12 +876,6 @@ function SolutionsGallery({
             >
               {/* Heading */}
               <div className="mb-10 text-center">
-                <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#7DDA58]/15 bg-[#EAF7F1] px-4 py-2 text-[10px] font-bold uppercase tracking-[0.18em] text-[#7DDA58]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#7DDA58]" />
-
-                  Our Expertise
-                </span>
-
                 <h2 className="text-3xl font-bold tracking-tight text-[#172B3A] sm:text-4xl md:text-5xl">
                   Explore Our{" "}
                   <span className="text-[#7DDA58]">Solutions</span>
