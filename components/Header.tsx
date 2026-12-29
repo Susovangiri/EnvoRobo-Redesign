@@ -372,6 +372,8 @@ export default function Header() {
             onItemClick={(item) => {
               if (item.section) {
                 navigateOrScroll(item.section);
+              } else if (item.href === "/" && isHome) {
+                window.scrollTo({ top: 0, behavior: "instant" });
               }
             }}
           />
