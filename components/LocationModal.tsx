@@ -49,23 +49,24 @@ export default function LocationModal({
   };
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-      <div className="bg-zinc-900 border border-zinc-800 w-full max-w-md rounded-2xl overflow-hidden shadow-2xl animate-in fade-in zoom-in duration-200">
-        <div className="p-6 border-b border-zinc-800 flex items-center justify-between">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-[#0F1E2A]/80 backdrop-blur-sm">
+      <div className="bg-[#172B3A] border border-[#00CBE7]/30 w-full max-w-md rounded-2xl overflow-hidden shadow-2xl shadow-[#172B3A]/50 animate-in fade-in zoom-in duration-200">
+        <div className="p-6 border-b border-white/10 flex items-center justify-between">
           <h2 className="text-xl font-bold text-white flex items-center gap-2">
-            <MapPin className="w-5 h-5 text-cyan-400" />
+            <MapPin className="w-5 h-5 text-[#7DDA58]" />
             Select Delivery Location
           </h2>
           <button
             onClick={onClose}
-            className="text-zinc-500 hover:text-white p-1 hover:bg-zinc-800 rounded-lg transition-colors"
+            className="text-slate-300 hover:text-white p-1 hover:bg-white/10 rounded-lg transition-colors"
+            aria-label="Close modal"
           >
             <X className="w-6 h-6" />
           </button>
         </div>
 
         <div className="p-6 space-y-6">
-          <p className="text-zinc-400 text-sm">
+          <p className="text-slate-200 text-sm">
             Enter a pincode or city to see product availability and delivery timelines.
           </p>
 
@@ -73,7 +74,7 @@ export default function LocationModal({
             <input
               type="text"
               placeholder="Enter Pincode or City"
-              className="w-full bg-black border border-zinc-700 rounded-xl py-3 px-4 text-white focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all"
+              className="w-full bg-[#0F1E2A] border border-white/15 rounded-xl py-3 px-4 pr-24 text-white placeholder:text-slate-400 focus:outline-none focus:border-[#00CBE7] focus:ring-1 focus:ring-[#00CBE7] transition-all"
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
               onKeyDown={(e) => {
@@ -90,36 +91,36 @@ export default function LocationModal({
                   onClose();
                 }
               }}
-              className="absolute right-2 top-2 bottom-2 bg-yellow-400 text-black px-4 rounded-lg font-bold text-sm hover:bg-yellow-500 transition-colors"
+              className="absolute right-2 top-2 bottom-2 bg-[#7DDA58] text-[#172B3A] px-4 rounded-lg font-bold text-sm hover:bg-[#68c945] transition-colors"
             >
               Apply
             </button>
           </div>
 
           <div className="relative flex items-center py-2">
-            <div className="flex-grow border-t border-zinc-800"></div>
-            <span className="flex-shrink mx-4 text-zinc-600 text-xs uppercase tracking-widest font-bold">
+            <div className="flex-grow border-t border-white/10"></div>
+            <span className="flex-shrink mx-4 text-slate-300 text-xs uppercase tracking-widest font-bold">
               OR
             </span>
-            <div className="flex-grow border-t border-zinc-800"></div>
+            <div className="flex-grow border-t border-white/10"></div>
           </div>
 
           <button
             onClick={handleDetect}
             disabled={isDetecting}
-            className="w-full flex items-center justify-center gap-2 py-3 border border-zinc-700 rounded-xl text-white hover:bg-zinc-800 transition-colors group"
+            className="w-full flex items-center justify-center gap-2 py-3 border border-[#00CBE7]/30 bg-white/5 rounded-xl text-white font-medium hover:bg-white/10 transition-colors group"
           >
-            <Navigation className={`w-4 h-4 text-cyan-400 ${isDetecting ? 'animate-pulse' : 'group-hover:translate-x-0.5 group-hover:-translate-y-0.5'} transition-transform`} />
+            <Navigation className={`w-4 h-4 text-[#00CBE7] ${isDetecting ? 'animate-pulse' : 'group-hover:translate-x-0.5 group-hover:-translate-y-0.5'} transition-transform`} />
             {isDetecting ? "Detecting..." : "Use current location"}
           </button>
 
-          <div className="bg-black/40 p-4 rounded-xl border border-zinc-800/50">
-            <p className="text-xs text-zinc-500 mb-1">Current selection:</p>
-            <p className="text-sm font-medium text-white">{currentLocation}</p>
+          <div className="bg-[#0F1E2A]/80 p-4 rounded-xl border border-white/10">
+            <p className="text-xs text-slate-300 mb-1">Current selection:</p>
+            <p className="text-sm font-semibold text-white">{currentLocation}</p>
           </div>
         </div>
 
-        <div className="p-6 bg-zinc-950/50 text-[10px] text-zinc-600 leading-relaxed">
+        <div className="p-6 bg-[#0F1E2A]/60 border-t border-white/10 text-xs text-slate-300 leading-relaxed">
           Your location helps us provide accurate shipping costs and estimated delivery dates for your region.
         </div>
       </div>
