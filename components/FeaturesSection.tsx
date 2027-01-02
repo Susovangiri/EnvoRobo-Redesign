@@ -314,7 +314,6 @@ export default function FeaturesSection() {
   const prefersReducedMotion = useReducedMotion();
   const [activeIndex, setActiveIndex] = useState(0);
   const stepRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const timelineRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const observers: IntersectionObserver[] = [];
@@ -392,101 +391,49 @@ export default function FeaturesSection() {
           </p>
         </motion.div>
 
-        {/* SCROLL-DRIVEN FEATURES LAYOUT */}
+        {/* 3-COLUMN FEATURE CARDS GRID */}
 
-        <div className="mx-auto grid max-w-6xl grid-cols-1 items-start gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
-          {/* LEFT STICKY MEDIA BOX */}
-          <div className="sticky top-[132px] z-20 bg-white pb-3 lg:top-[calc(50vh-140px)] lg:bg-transparent lg:pb-0 lg:self-start">
-            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-slate-200/80 bg-slate-900 shadow-[0_20px_50px_rgba(15,23,42,0.12)]">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={activeFeature.title}
-                  initial={prefersReducedMotion ? false : { opacity: 0, scale: 1.03 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={prefersReducedMotion ? undefined : { opacity: 0, scale: 0.98 }}
-                  transition={{ duration: 0.4, ease: "easeOut" }}
-                  className="absolute inset-0 h-full w-full"
-                >
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {features.map((feature, index) => {
+            const num = String(index + 1).padStart(2, "0");
+            return (
+              <div
+                key={feature.title}
+                onMouseEnter={(e) => {
+                  const vid = e.currentTarget.querySelector("video");
+                  vid?.play().catch(() => {});
+                }}
+                onMouseLeave={(e) => {
+                  const vid = e.currentTarget.querySelector("video");
+                  vid?.pause();
+                }}
+                className="group overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#7DDA58]/60 hover:shadow-lg"
+              >
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-900">
                   <video
-                    key={activeFeature.video}
-                    src={activeFeature.video}
-                    autoPlay
+                    src={feature.video}
+                    poster={feature.poster}
                     muted
                     loop
                     playsInline
-                    className="h-full w-full object-cover"
+                    preload="metadata"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
-                </motion.div>
-              </AnimatePresence>
-
-              {/* STEP COUNTER BADGE */}
-              <div className="pointer-events-none absolute bottom-4 left-4 z-10 inline-flex items-center gap-1 rounded-full border border-white/25 bg-black/60 px-3.5 py-1.5 text-xs font-bold tracking-wider text-white backdrop-blur-md">
-                <span className="text-sm text-emerald-300">{stepNumber}</span>
-                <span className="text-white/60">/ {totalSteps}</span>
+                </div>
+                <div className="p-5 sm:p-6">
+                  <span className="block text-2xl font-bold text-slate-400">
+                    {num}
+                  </span>
+                  <h3 className="mt-1.5 text-lg font-extrabold tracking-tight text-[#172B3A]">
+                    {feature.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                    {feature.description}
+                  </p>
+                </div>
               </div>
-            </div>
-          </div>
-
-          {/* RIGHT SCROLLABLE TIMELINE */}
-          <div
-            ref={timelineRef}
-            className="relative border-l-2 border-slate-200 pl-7 sm:pl-10"
-          >
-            <motion.div
-              animate={{
-                scaleY:
-                  features.length > 1 ? activeIndex / (features.length - 1) : 1,
-              }}
-              transition={{ duration: 0.35, ease: "easeOut" }}
-              className="pointer-events-none absolute -left-[2px] top-0 bottom-0 w-[2px] origin-top bg-[#7DDA58]"
-            />
-            <div className="space-y-14 py-2 sm:space-y-20">
-              {features.map((feature, index) => {
-                const Icon = feature.icon;
-                const isActive = index === activeIndex;
-                const num = String(index + 1).padStart(2, "0");
-
-                return (
-                  <div
-                    key={feature.title}
-                    ref={(el) => {
-                      stepRefs.current[index] = el;
-                    }}
-                    onClick={() => setActiveIndex(index)}
-                    className={`relative cursor-pointer transition-opacity duration-300 ${
-                      isActive ? "opacity-100" : "opacity-45 hover:opacity-80"
-                    }`}
-                  >
-                    {/* TIMELINE DOT */}
-                    <span
-                      className={`absolute -left-[35px] top-1.5 flex h-4 w-4 items-center justify-center rounded-full transition-all duration-300 sm:-left-[47px] ${
-                        isActive
-                          ? "bg-[#7DDA58] ring-4 ring-[#7DDA58]/20"
-                          : "bg-slate-300"
-                      }`}
-                    />
-
-                    {/* STEP LABEL */}
-                    <div className="mb-2.5 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#7DDA58]">
-                      <Icon className="h-4 w-4" />
-                      <span>STEP {num}</span>
-                    </div>
-
-                    {/* TITLE */}
-                    <h3 className="text-2xl font-extrabold tracking-tight text-[#172B3A] sm:text-3xl">
-                      {feature.title}
-                    </h3>
-
-                    {/* DESCRIPTION */}
-                    <p className="mt-3 text-sm leading-7 text-slate-600 sm:text-base sm:leading-7">
-                      {feature.description}
-                    </p>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
+            );
+          })}
         </div>
       </div>
     </section>
